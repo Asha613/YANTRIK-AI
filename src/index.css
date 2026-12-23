@@ -1,0 +1,316 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-hero: "Orbitron", "Space Grotesk", system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Sora", system-ui, sans-serif;
+  --font-ui: "Sora", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-lt-bg: #eef6ff;
+  --color-lt-sky: #dff0ff;
+  --color-lt-ice: #cdeaff;
+  --color-lt-navy: #0b2545;
+  --color-lt-slate: #36567d;
+  --color-lt-blue: #087bff;
+  --color-lt-cyan: #00b8f4;
+  --color-lt-neon: #21d4fd;
+  --color-lt-violet: #635bff;
+  --color-lt-green: #0ea66d;
+  --color-lt-amber: #d97706;
+  --color-lt-red: #dc2626;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color-scheme: light;
+    background: linear-gradient(155deg, #f3f9ff 0%, #e1f1ff 48%, #e9eeff 100%);
+    color: #0b2545;
+    min-height: 100%;
+  }
+
+  body {
+    background: linear-gradient(155deg, #f3f9ff 0%, #e1f1ff 48%, #e9eeff 100%);
+    color: #0b2545;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-hero {
+    font-family: var(--font-hero);
+  }
+
+  .font-ui {
+    font-family: var(--font-ui);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom desktop cursor active class — preserves normal touch cursor on mobile */
+@media (hover: hover) and (pointer: fine) {
+  body.yantrik-custom-cursor,
+  body.yantrik-custom-cursor * {
+    cursor: none !important;
+  }
+}
+
+/* Luminous Lightning Blueprint Grids */
+.engineering-grid {
+  background-image:
+    linear-gradient(to right, rgba(8, 123, 255, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(8, 123, 255, 0.09) 1px, transparent 1px),
+    linear-gradient(to right, rgba(33, 212, 253, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(33, 212, 253, 0.06) 1px, transparent 1px);
+  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+}
+
+.engineering-grid-dense {
+  background-image:
+    linear-gradient(to right, rgba(8, 123, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(8, 123, 255, 0.07) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Luminous Glass Lightning Panel */
+.lightning-card {
+  position: relative;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.92) 0%, rgba(235, 247, 255, 0.88) 100%);
+  border: 1px solid rgba(8, 123, 255, 0.22);
+  box-shadow: 0 10px 30px rgba(11, 37, 69, 0.07), 0 0 0 1px rgba(255, 255, 255, 0.85) inset;
+  transition: border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lightning-card:hover {
+  border-color: rgba(0, 184, 244, 0.72);
+  box-shadow: 0 16px 38px rgba(8, 123, 255, 0.14), 0 0 24px rgba(33, 212, 253, 0.22);
+}
+
+/* Keep legacy .glow-surface clean and readable inside bright Lightning theme */
+.glow-surface {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.94) 0%, rgba(238, 248, 255, 0.90) 100%);
+  border: 1px solid rgba(8, 123, 255, 0.2);
+  box-shadow: 0 8px 26px rgba(11, 37, 69, 0.07), 0 0 0 1px rgba(255, 255, 255, 0.9) inset;
+  color: #0b2545;
+  transition: border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glow-surface:hover {
+  border-color: rgba(0, 184, 244, 0.65);
+  box-shadow: 0 12px 32px rgba(8, 123, 255, 0.13);
+}
+
+/* Contrasting Deep-Blueprint Frame (used around 3D holographic projectors) */
+.blueprint-frame {
+  position: relative;
+  box-shadow: 0 20px 50px rgba(8, 123, 255, 0.18), 0 0 0 1px rgba(33, 212, 253, 0.35);
+}
+.blueprint-frame::before,
+.blueprint-frame::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+  z-index: 5;
+}
+.blueprint-frame::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2.5px solid #21d4fd;
+  border-left: 2.5px solid #21d4fd;
+}
+.blueprint-frame::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2.5px solid #087bff;
+  border-right: 2.5px solid #087bff;
+}
+
+/* Animated Lightning Energy Beam */
+@keyframes energy-sweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(220%); }
+}
+
+.energy-line {
+  position: relative;
+  overflow: hidden;
+  height: 2px;
+  background: rgba(8, 123, 255, 0.16);
+}
+.energy-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent 0%, #087bff 35%, #21d4fd 65%, #ffffff 85%, transparent 100%);
+  animation: energy-sweep 3.2s linear infinite;
+}
+
+/* Vertical scanning line for AI vision & 3D inspection */
+@keyframes scan-vertical {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(420%); }
+}
+.animate-scan {
+  animation: scan-vertical 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+/* Clean Markdown output styling adapted for BOTH light & dark containers */
+.yantrik-md {
+  color: #102a4b;
+  line-height: 1.62;
+}
+.yantrik-md-dark {
+  color: #e6f4ff;
+}
+.yantrik-md h1,
+.yantrik-md h2,
+.yantrik-md h3,
+.yantrik-md h4 {
+  font-family: var(--font-display);
+  color: #087bff;
+  font-weight: 600;
+  margin-top: 0.9em;
+  margin-bottom: 0.4em;
+}
+.yantrik-md-dark h1,
+.yantrik-md-dark h2,
+.yantrik-md-dark h3,
+.yantrik-md-dark h4 {
+  color: #8cebff;
+}
+.yantrik-md h1 { font-size: 1.2rem; }
+.yantrik-md h2 { font-size: 1.05rem; }
+.yantrik-md h3 { font-size: 0.95rem; }
+.yantrik-md p { margin: 0.45em 0; }
+.yantrik-md ul,
+.yantrik-md ol {
+  margin: 0.45em 0;
+  padding-left: 1.35em;
+}
+.yantrik-md ul { list-style-type: disc; }
+.yantrik-md ol { list-style-type: decimal; }
+.yantrik-md li { margin: 0.22em 0; }
+.yantrik-md strong { font-weight: 600; }
+.yantrik-md a { color: #087bff; text-decoration: underline; }
+.yantrik-md-dark a { color: #21d4fd; }
+.yantrik-md code {
+  font-family: var(--font-mono);
+  background: rgba(8, 123, 255, 0.12);
+  color: #064f9e;
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+.yantrik-md-dark code {
+  background: rgba(33, 212, 253, 0.16);
+  color: #8cebff;
+}
+.yantrik-md table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.7em 0;
+  font-size: 0.85em;
+}
+.yantrik-md th,
+.yantrik-md td {
+  border: 1px solid rgba(8, 123, 255, 0.22);
+  padding: 0.45rem 0.6rem;
+  text-align: left;
+}
+.yantrik-md th {
+  background: rgba(8, 123, 255, 0.12);
+  font-weight: 600;
+}
+
+/* Preserved Vision Lab dark contrast container compatibility */
+.vision-lab-surface {
+  background: linear-gradient(180deg, #0b1b36 0%, #071329 100%);
+  color: #f4faff;
+  border: 1px solid rgba(33, 212, 253, 0.35);
+}
+.vision-lab-surface .glow-surface {
+  background: rgba(11, 27, 54, 0.92);
+  border-color: rgba(33, 212, 253, 0.24);
+  color: #f4faff;
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #e6f2ff;
+}
+::-webkit-scrollbar-thumb {
+  background: #7db8f5;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #087bff;
+}
+
+@keyframes scan-laser {
+  0% { top: 2%; opacity: 0.25; }
+  12% { opacity: 1; }
+  50% { top: 96%; opacity: 0.95; }
+  88% { opacity: 1; }
+  100% { top: 2%; opacity: 0.25; }
+}
+
+.scan-laser {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent 0%, #087bff 18%, #21d4fd 50%, #087bff 82%, transparent 100%);
+  box-shadow: 0 0 18px 4px rgba(33, 212, 253, 0.65), 0 0 36px 8px rgba(8, 123, 255, 0.35);
+  animation: scan-laser 1.9s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.tilt-card {
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tilt-card:hover {
+  box-shadow: 0 18px 42px rgba(8, 123, 255, 0.16), 0 0 26px rgba(33, 212, 253, 0.22);
+}
+
+body.yantrik-reduced-motion *,
+body.yantrik-reduced-motion *::before,
+body.yantrik-reduced-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-scan,
+  .animate-pulse,
+  .animate-spin,
+  .scan-laser,
+  .energy-line::after {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

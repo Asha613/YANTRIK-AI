@@ -1,0 +1,233 @@
+{
+  "entities": {
+    "Project": {
+      "title": "Project",
+      "description": "A construction project managed inside YANTRIK AI.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "location": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "client": { "type": "string", "maxLength": 120 },
+        "projectType": { "type": "string", "enum": ["Residential", "Commercial", "Industrial", "Infrastructure", "Renovation"] },
+        "status": { "type": "string", "enum": ["Planning", "Active", "On Hold", "Completed"] },
+        "progress": { "type": "number" },
+        "estimatedCost": { "type": "number" },
+        "actualCost": { "type": "number" },
+        "builtUpArea": { "type": "number" },
+        "floors": { "type": "number" },
+        "startDate": { "type": "string", "maxLength": 20 },
+        "endDate": { "type": "string", "maxLength": 20 },
+        "description": { "type": "string", "maxLength": 1200 },
+        "isDemo": { "type": "boolean" },
+        "ownerId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "location", "projectType", "status", "progress", "estimatedCost", "actualCost", "builtUpArea", "floors", "startDate", "endDate", "ownerId", "createdAt", "updatedAt"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "Construction schedule task or milestone.",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "phase": { "type": "string", "maxLength": 80 },
+        "startDate": { "type": "string", "maxLength": 20 },
+        "endDate": { "type": "string", "maxLength": 20 },
+        "assignee": { "type": "string", "maxLength": 80 },
+        "progress": { "type": "number" },
+        "priority": { "type": "string", "enum": ["Low", "Medium", "High", "Critical"] },
+        "status": { "type": "string", "enum": ["Not Started", "In Progress", "Delayed", "Completed"] },
+        "dependency": { "type": "string", "maxLength": 140 },
+        "milestone": { "type": "boolean" },
+        "ownerId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["projectId", "title", "phase", "startDate", "endDate", "assignee", "progress", "priority", "status", "milestone", "ownerId", "createdAt", "updatedAt"]
+    },
+    "SafetyInspection": {
+      "title": "SafetyInspection",
+      "description": "AI safety photo inspection record.",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "imageName": { "type": "string", "maxLength": 180 },
+        "imageRef": { "type": "string", "maxLength": 300 },
+        "summary": { "type": "string", "maxLength": 1800 },
+        "overallSeverity": { "type": "string", "enum": ["Low", "Medium", "High", "Critical"] },
+        "sourceMode": { "type": "string", "enum": ["gemini", "demo"] },
+        "findings": { "type": "array" },
+        "ownerId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["projectId", "title", "imageName", "summary", "overallSeverity", "sourceMode", "findings", "ownerId", "createdAt"]
+    },
+    "CrackInspection": {
+      "title": "CrackInspection",
+      "description": "Structural surface crack analysis record.",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "elementType": { "type": "string", "maxLength": 60 },
+        "imageName": { "type": "string", "maxLength": 180 },
+        "imageRef": { "type": "string", "maxLength": 300 },
+        "crackPattern": { "type": "string", "maxLength": 100 },
+        "visualSeverity": { "type": "string", "enum": ["Low", "Medium", "High", "Critical"] },
+        "summary": { "type": "string", "maxLength": 1800 },
+        "observations": { "type": "array" },
+        "contributingFactors": { "type": "array" },
+        "nextSteps": { "type": "array" },
+        "sourceMode": { "type": "string", "enum": ["gemini", "demo"] },
+        "ownerId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["projectId", "title", "elementType", "imageName", "crackPattern", "visualSeverity", "summary", "observations", "contributingFactors", "nextSteps", "sourceMode", "ownerId", "createdAt"]
+    },
+    "Estimate": {
+      "title": "Estimate",
+      "description": "Saved material and cost estimation BOQ.",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "lengthFt": { "type": "number" },
+        "widthFt": { "type": "number" },
+        "floors": { "type": "number" },
+        "builtUpArea": { "type": "number" },
+        "constructionType": { "type": "string", "maxLength": 60 },
+        "qualityLevel": { "type": "string", "enum": ["Basic", "Standard", "Premium"] },
+        "grandTotal": { "type": "number" },
+        "currency": { "type": "string", "maxLength": 10 },
+        "boqItems": { "type": "array" },
+        "ownerId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["projectId", "name", "lengthFt", "widthFt", "floors", "builtUpArea", "constructionType", "qualityLevel", "grandTotal", "currency", "boqItems", "ownerId", "createdAt"]
+    },
+    "SiteLog": {
+      "title": "SiteLog",
+      "description": "Digital construction site diary entry.",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "date": { "type": "string", "maxLength": 20 },
+        "completedWork": { "type": "string", "maxLength": 1200 },
+        "pendingWork": { "type": "string", "maxLength": 1000 },
+        "workforce": { "type": "number" },
+        "equipment": { "type": "string", "maxLength": 500 },
+        "deliveries": { "type": "string", "maxLength": 600 },
+        "observations": { "type": "string", "maxLength": 800 },
+        "delays": { "type": "string", "maxLength": 600 },
+        "aiSummary": { "type": "string", "maxLength": 1600 },
+        "ownerId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["projectId", "date", "completedWork", "pendingWork", "workforce", "ownerId", "createdAt"]
+    },
+    "DocumentRecord": {
+      "title": "DocumentRecord",
+      "description": "Uploaded and analyzed document metadata and extracted summary.",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "fileName": { "type": "string", "maxLength": 180 },
+        "fileType": { "type": "string", "maxLength": 80 },
+        "fileSize": { "type": "number" },
+        "summary": { "type": "string", "maxLength": 2500 },
+        "extractedFields": { "type": "array" },
+        "ownerId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["projectId", "fileName", "fileType", "fileSize", "summary", "extractedFields", "ownerId", "createdAt"]
+    },
+    "ReportRecord": {
+      "title": "ReportRecord",
+      "description": "Generated downloadable PDF or Excel report metadata.",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "reportType": { "type": "string", "maxLength": 60 },
+        "title": { "type": "string", "maxLength": 160 },
+        "format": { "type": "string", "enum": ["PDF", "Excel"] },
+        "summary": { "type": "string", "maxLength": 800 },
+        "ownerId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["projectId", "reportType", "title", "format", "summary", "ownerId", "createdAt"]
+    },
+    "CopilotMessage": {
+      "title": "CopilotMessage",
+      "description": "Conversation history message for YANTRIK AI Copilot.",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "text": { "type": "string", "maxLength": 4500 },
+        "attachmentName": { "type": "string", "maxLength": 180 },
+        "ownerId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["projectId", "role", "text", "ownerId", "createdAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "Workspace notification for user events.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 120 },
+        "message": { "type": "string", "maxLength": 400 },
+        "category": { "type": "string", "enum": ["safety", "structural", "schedule", "budget", "system"] },
+        "read": { "type": "boolean" },
+        "ownerId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "message", "category", "read", "ownerId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "User-owned construction project records."
+    },
+    "/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/Task" },
+      "description": "User-owned construction schedule tasks and milestones."
+    },
+    "/safetyInspections/{inspectionId}": {
+      "schema": { "$ref": "#/entities/SafetyInspection" },
+      "description": "User-owned AI safety inspection results."
+    },
+    "/crackInspections/{inspectionId}": {
+      "schema": { "$ref": "#/entities/CrackInspection" },
+      "description": "User-owned structural crack analysis results."
+    },
+    "/estimates/{estimateId}": {
+      "schema": { "$ref": "#/entities/Estimate" },
+      "description": "User-owned material and cost BOQ estimates."
+    },
+    "/siteLogs/{logId}": {
+      "schema": { "$ref": "#/entities/SiteLog" },
+      "description": "User-owned daily construction site diary logs."
+    },
+    "/documents/{docId}": {
+      "schema": { "$ref": "#/entities/DocumentRecord" },
+      "description": "User-owned document intelligence records."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ReportRecord" },
+      "description": "User-owned downloadable report history."
+    },
+    "/copilotMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/CopilotMessage" },
+      "description": "User-owned YANTRIK AI Copilot chat messages."
+    },
+    "/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "User-owned workspace notifications."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "YANTRIK AI",
+  "description": "Engineering Intelligence. Building Tomorrow. Multimodal AI construction management platform for safety inspection, crack analysis, material estimation, smart planning, risk intelligence, and reporting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
